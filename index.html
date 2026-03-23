@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-wrapper">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <h1>Diabetes Risk Predictor</h1>
+            <p>Simulate risk predictions with zero backend processing.</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Side: Input Form -->
+            <section class="glass-panel main-panel">
+                <h2>Patient Data Input</h2>
+                <form id="predictionForm">
+                    <div class="input-grid">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" required placeholder="Years">
+                        </div>
+                        <div class="form-group">
+                            <label for="glucose">Glucose (mg/dL)</label>
+                            <input type="number" id="glucose" required placeholder="e.g. 110">
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi">BMI</label>
+                            <input type="number" step="0.1" id="bmi" required placeholder="e.g. 24.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="insulin">Insulin (µU/mL)</label>
+                            <input type="number" id="insulin" required placeholder="e.g. 15">
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="upload-area" id="dropZone">
+                        <p>Upload CSV File (Optional)</p>
+                        <input type="file" id="fileUpload" accept=".csv" hidden>
+                        <button type="button" id="browseBtn" class="btn btn-outline">Browse CSV</button>
+                    </div>
+
+                    <div id="fileInfo" class="file-info hidden"></div>
+
+                    <button type="submit" class="btn btn-primary" id="predictBtn">Predict Risk</button>
+                </form>
+            </section>
+
+            <!-- Right Side: Results -->
+            <section class="glass-panel results-panel hidden" id="resultsPanel">
+                <h2>Analysis Results</h2>
+                
+                <div class="result-highlights">
+                    <div class="highlight-item">
+                        <span class="label">Diabetes Type</span>
+                        <strong id="resType">Type 2 Diabetes</strong>
+                    </div>
+                </div>
+
+                <div class="risk-tracker">
+                    <div class="risk-header">
+                        <span class="label">Risk Level</span>
+                        <strong id="resRisk">High</strong>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="riskBar"></div>
+                    </div>
+                </div>
+
+                <div class="factors-section">
+                    <h3>Important Factors</h3>
+                    <ul class="factors-list" id="factorsList">
+                        <!-- Filled by JS -->
+                    </ul>
+                </div>
+
+                <div class="chart-section">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
